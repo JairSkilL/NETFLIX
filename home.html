@@ -12,7 +12,7 @@
 
     <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Perfiles</a>
 
-    <!-- PANTALLA PRINCIPAL -->
+
     <div id="main-screen" class="screen active">
         <header class="navbar">
             <h1 class="logo">PANDAFLIX</h1>
@@ -45,10 +45,10 @@
                 <h2>ERES MI DESTINO, AMOR MÍO</h2>
                 <p class="synopsis">Una serie original basada en hechos reales. Temporada infinita.</p>
 
-                <!-- Botones -->
+               
                 <div class="buttons">
                     <button class="btn-play" onclick="alertaPlay()"><i class="fas fa-play"></i> Reproducir</button>
-                    <!-- Este botón abre el modal de la foto principal -->
+                    
                     <button class="btn-info" onclick="abrirModal('img/foto3.jpg', 'Nuestra Historia', '1 año y 6 meses de amor.', 'Cap. 1')"><i class="fas fa-info-circle"></i> Más Info</button>
                 </div>
 
@@ -56,7 +56,7 @@
             </div>
         </div>
 
-        <!-- Sección: Momentos Inolvidables -->
+        
         <div class="row">
             <h3>Momentos Inolvidables</h3>
             <div class="carousel">
@@ -72,7 +72,7 @@
             </div>
         </div>
 
-        <!-- Sección: Porque te amo -->
+        
         <div class="row">
             <h3>Porque te amo</h3>
             <div class="carousel">
@@ -86,12 +86,12 @@
         </div>
     </div> 
 
-        <!-- MODAL (La ventana que se abre al hacer clic) -->
+       
     <div id="modal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="cerrarModal()">&times;</span>
             
-            <!-- Contenedor de la imagen/video del modal -->
+          
             <div class="modal-media">
                 <img id="modal-img" src="" alt="Foto" style="display: block;">
                 <!-- NUEVO: Etiqueta para el video -->
@@ -99,7 +99,7 @@
                 <div class="modal-gradient"></div>
             </div>
 
-            <!-- Etiquetas dentro del modal -->
+            
             <div class="tags modal-tags">
                 <span class="tag-green">100% Amor</span>
                 <span class="tag-text" id="modal-cap">Cap. 1</span>
@@ -109,13 +109,13 @@
             <h2 id="modal-title">Título</h2>
             <p id="modal-desc" class="modal-desc">Descripción...</p>
 
-            <!-- Botones -->
+           
             <div class="modal-buttons">
                 <button class="btn-play" onclick="alertaPlay()"><i class="fas fa-play"></i> Reproducir</button>
                 <button class="btn-info"><i class="fas fa-plus"></i> Mi Lista</button>
             </div>
 
-            <!-- Detalles del Elenco -->
+            
             <div class="details modal-details">
                 <p><span class="detail-label">Elenco:</span> Tú y Yo</p>
                 <p><span class="detail-label">Género:</span> Romance</p>
@@ -138,23 +138,23 @@
         document.addEventListener("DOMContentLoaded", function() {
             const audio = document.getElementById('musica-fondo');
             
-            // Ajustamos el volumen (0.4 es 40%, para que no asuste)
+          
             audio.volume = 0.4; 
 
-            // Función para intentar reproducir
+        
             function intentarReproducir() {
                 audio.play().then(() => {
-                    // Si logra sonar, quitamos el evento de clic para que no se repita
+                   
                     document.removeEventListener('click', intentarReproducir);
                 }).catch(error => {
                     console.log("El navegador bloqueó el autoplay. Se necesita un clic.");
                 });
             }
 
-            // 1. Intentamos reproducir nada más entrar
+        
             intentarReproducir();
 
-            // 2. Si falla, se reproducirá en el primer clic que ella haga en la pantalla
+            
             document.addEventListener('click', intentarReproducir);
         });
     </script>
